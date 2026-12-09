@@ -1,9 +1,12 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearElement = document.getElementById("year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
 
 const sections = document.querySelectorAll("section[id]");
 const links = document.querySelectorAll("nav a");
 
-window.addEventListener("scroll", () => {
+function updateActiveNavigation() {
   let current = "";
 
   sections.forEach((section) => {
@@ -13,9 +16,15 @@ window.addEventListener("scroll", () => {
   });
 
   links.forEach((link) => {
-    link.classList.toggle(
-      "active",
-      link.getAttribute("href") === "#" + current
-    );
+    const isActive = link.getAttribute("href") === "#" + current;
+    link.classList.toggle("active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
-});
+}
+
+window.addEventListener("scroll", updateActiveNavigation, { passive: true });
+window.addEventListener("load", updateActiveNavigation);
